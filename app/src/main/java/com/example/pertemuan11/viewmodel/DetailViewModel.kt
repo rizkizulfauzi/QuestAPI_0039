@@ -20,6 +20,7 @@ sealed interface StatusUIDetail {
     object Error : StatusUIDetail
     object Loading : StatusUIDetail
 }
+/** Memuat detail siswa dan menghapus data terpilih. */
 class DetailViewModel(
     savedStateHandle: SavedStateHandle,
     private val  repositoryDataSiswa: RepositoryDataSiswa): ViewModel() {
