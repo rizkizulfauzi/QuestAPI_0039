@@ -29,11 +29,14 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa): ViewM
             listSiswa = StatusUiSiswa.Loading
             listSiswa = try {
                 StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa())
-            } catch (e:IOException){
+            } catch (e: IOException){
+                println("Gagal memuat daftar siswa: ${e.message}")
                 StatusUiSiswa.Error
-            } catch (e:HttpException){
+            } catch (e: HttpException){
+                println("Server gagal memuat daftar siswa: ${e.code()}")
                 StatusUiSiswa.Error
-            }  catch (e: Exception) {
+            } catch (e: Exception) {
+                println("Kesalahan daftar siswa: ${e.message}")
                 StatusUiSiswa.Error
             }
         }
