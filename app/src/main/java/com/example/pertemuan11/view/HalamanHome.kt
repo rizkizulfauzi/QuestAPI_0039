@@ -45,6 +45,7 @@ import com.example.pertemuan11.viewmodel.PenyediaViewModel
 import com.example.pertemuan11.viewmodel.StatusUiSiswa
 
 @OptIn(ExperimentalMaterial3Api::class)
+/** Layar utama daftar siswa dan tombol tambah. */
 @Composable
 fun HomeScreen(
     navigateToItemEntry: () -> Unit,
