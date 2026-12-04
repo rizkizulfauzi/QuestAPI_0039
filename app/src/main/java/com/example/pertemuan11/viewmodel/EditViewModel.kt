@@ -10,6 +10,7 @@ import com.example.pertemuan11.repositori.RepositoryDataSiswa
 import com.example.pertemuan11.uicontroller.route.DestinasiEdit
 import kotlinx.coroutines.launch
 
+/** Memvalidasi lalu menyimpan perubahan siswa. */
 class EditViewModel(
     savedStateHandle: SavedStateHandle,
     private val repositoryDataSiswa: RepositoryDataSiswa
