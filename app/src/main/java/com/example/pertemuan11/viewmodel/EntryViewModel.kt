@@ -10,7 +10,15 @@ import retrofit2.Response
 
 class EntryViewModel(private val repositoryDataSiswa: RepositoryDataSiswa): ViewModel() {
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
-        private  set
+        private set
+
+    /* Pesan error yang ditampilkan lewat dialog saat simpan gagal */
+    var pesanError by mutableStateOf<String?>(null)
+        private set
+
+    fun clearPesanError() {
+        pesanError = null
+    }
 
     /* Fungsi untuk memvalidasi input */
     private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa ): Boolean {
@@ -25,18 +33,25 @@ class EntryViewModel(private val repositoryDataSiswa: RepositoryDataSiswa): View
     }
 
     /* Fungsi untuk menyimpan data yang di-entry */
-    suspend fun addSiswa() {
-        if (validasiInput()) {
-            try {
-                val sip:Response<Void> =repositoryDataSiswa.postDataSiswa(uiStateSiswa.detailSiswa.toDataSiswa())
-                if (sip.isSuccessful){
-                    println("Sukses Tambah Data : ${sip.message()}")
-                }else{
-                    println("Gagal tambah data : ${sip.errorBody()?.string()}")
-                }
-            } catch (e: Exception) {
-                println("Gagal konek ke server : ${e.message}")
+    suspend fun addSiswa(): Boolean {
+        if (!validasiInput()) {
+            pesanError = "Lengkapi semua data terlebih dahulu"
+            return false
+        }
+        return try {
+            val resp: Response<Void> = repositoryDataSiswa.postDataSiswa(uiStateSiswa.detailSiswa.toDataSiswa())
+            if (resp.isSuccessful) {
+                println("Sukses Tambah Data : ${resp.message()}")
+                true
+            } else {
+                println("Gagal tambah data : ${resp.errorBody()?.string()}")
+                pesanError = "Server menolak data (kode ${resp.code()})"
+                false
             }
+        } catch (e: Exception) {
+            println("Gagal konek ke server : ${e.message}")
+            pesanError = "Gagal konek ke server: ${e.message}"
+            false
         }
     }
 }
@@ -52,6 +67,7 @@ data class DetailSiswa(
     val alamat: String = "",
     val telpon: String = "",
 )
+
 fun DetailSiswa.toDataSiswa(): DataSiswa = DataSiswa(
     id = id,
     nama = nama,
