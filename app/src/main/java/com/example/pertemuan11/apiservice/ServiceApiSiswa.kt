@@ -9,6 +9,7 @@ import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Query
 
+/** Kontrak HTTP untuk operasi data siswa. */
 interface ServiceApiSiswa {
     @GET("bacateman.php")
     suspend fun getSiswa(): List<DataSiswa>
