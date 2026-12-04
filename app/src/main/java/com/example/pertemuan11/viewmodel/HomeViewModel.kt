@@ -17,6 +17,7 @@ sealed interface StatusUiSiswa {
     object Loading : StatusUiSiswa
 }
 class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa): ViewModel() {
+    /** Muat ulang daftar dari server saat layar aktif. */
     var listSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa.Loading)
         private set
 
