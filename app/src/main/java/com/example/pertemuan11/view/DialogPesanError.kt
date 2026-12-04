@@ -12,6 +12,7 @@ import com.example.pertemuan11.R
  * (simpan, update, maupun hapus data siswa).
  */
 @Composable
+/** Dialog pesan error operasi API. */
 fun DialogPesanError(
     pesan: String,
     onDismiss: () -> Unit
